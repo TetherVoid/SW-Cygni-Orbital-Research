@@ -1,0 +1,8 @@
+historical_clean.csv: OK
+tess_minima.csv: OK
+model_results.csv: OK
+power.csv: OK
+forecast.csv: OK
+diagnostic.csv: OK
+smooth_transition.csv: OK
+harmonics.csv: OK
