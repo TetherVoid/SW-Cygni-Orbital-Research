@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 .venv/
 .DS_Store
+/SW_Cyg_table_0.csv
+/SW_Cyg_TESS.zip
+/swcyg_empirical/historical_audit.csv
+/swcyg_empirical/historical_clean.csv

@@ -1,24 +1,50 @@
-# SW Cygni empirical replication
+# Are Abrupt Orbital Period Changes Identifiable in SW Cygni?
 
-Author line: Aarush C, Independent Researcher.
+**Aarush C — Independent Researcher**
+
+[Read the corrected manuscript (Word)](SW_Cygni_Empirical_Research_Paper_Fixed.docx).
+
+Research draft and computational replication materials. This work has not been peer reviewed or accepted for publication. The manuscript and analysis were developed with AI assistance; independent author verification and astronomical validation remain outstanding.
+
+## Repository contents
+
+- [Empirical analysis](swcyg_empirical/): historical catalogue processing, TESS eclipse extraction, structural-break tests, unknown-frequency bootstrap, model forecasts, derived results, four figures, and checksums.
+- [Earlier known-frequency experiment](swcyg_empirical/known_frequency_experiment/): synthetic observing schedules, not stellar observations. Includes the original simulation script and reference hashes; detailed synthetic outputs can be regenerated.
+- [Detailed replication instructions](swcyg_empirical/README.md).
 
 ## Reproduce
-From the extracted archive root, with Python 3, NumPy, pandas, SciPy and Matplotlib installed:
 
-```
+Use Python 3. From the repository root:
+
+```sh
+python -m pip install -r requirements.txt
 python swcyg_empirical/analyze.py
 python swcyg_empirical/models.py
 python swcyg_empirical/sensitivity.py
+python swcyg_empirical/verify_outputs.py
 ```
 
-The input files must be alongside the `swcyg_empirical` directory. `analyze.py` also accepts an optional input directory argument. The FITS parser is intentionally restricted to the scalar fields in the supplied SPOC files; the original FITS files are required locally. No Astropy is required. Model results use seeded NumPy Gaussian draws. Small numerical differences across library/BLAS versions are possible. `first.sha256` lists the eight principal outputs from the first run; `verification.txt` records the successful second-run hash comparison. Re-run `sha256sum -c first.sha256` in `swcyg_empirical` to check these exact versions. `make_paper.py` is the document assembly script; it requires python-docx and writes to the repository root; the supplied corrected Word document includes subsequent pagination fixes.
+Before running, obtain the original data from the cited archives and place the following files in the repository root:
 
-## Data provenance
-- Historical: CDS VizieR J/AJ/107/1868, Berrington & Hall 1994, https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/107/1868 . Original ephemeris: https://adsabs.harvard.edu/pdf/1994AJ....107.1868B . User-supplied CSV export required locally; not included in the public bundle.
-- Modern: NASA TESS SPOC TIC 185403173, sectors 14, 15, 41, 56, 75, 76 and 83, user-supplied MAST download. https://mast.stsci.edu/ . Original archive required locally; not included in the public bundle.
-- The locally generated `historical_audit.csv` shows two inconsistent dates excluded from the primary analysis. `historical_clean.csv` groups duplicate cycles.
-- `tess_minima.csv` contains the fitted centres in BJD_TDB, formal covariance errors and selection diagnostics. `paired.csv` contains the adjacent primary/secondary difference check.
-- `model_results.csv`, `forecast.csv`, `diagnostic.csv`, `power.csv`, `false_positive.csv`, `smooth_transition.csv`, `harmonics.csv` are the results of the empirical analysis. Forecast comparison uses approximate mixed time standards; a free offset in the joint fit is NOT a physical conversion.
-- `known_frequency_experiment` is the prior synthetic schedule experiment, NOT real data. Its original `run.py` uses the old absolute hinge fraction; use the new `diagnostic.csv` in the empirical directory for relative linear-residualised fractions. The prior false-positive figures in the paper were independently aggregated from the archived CSV.
+| Local input | Source |
+| --- | --- |
+| `SW_Cyg_table_0.csv` | [CDS VizieR J/AJ/107/1868](https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/107/1868), Berrington & Hall (1994), [original paper](https://adsabs.harvard.edu/pdf/1994AJ....107.1868B) |
+| `SW_Cyg_TESS.zip` | [NASA MAST](https://mast.stsci.edu/), TESS SPOC, TIC 185403173, sectors 14, 15, 41, 56, 75, 76 and 83; ZIP containing the original light-curve FITS files |
 
-The public repository supplies the code and selected outputs; independent author verification is still outstanding. The scripts and figures are supplied for independent review. The manuscript discusses uncertainty assumptions and remaining limitations.
+Verify the input provenance and match the original catalogue export and photometry products before interpreting any output. The raw inputs and historical audit/cleaned timing tables are not redistributed here pending rights verification. The analysis regenerates the historical tables locally. The repository is not a self-contained data archive.
+
+For the earlier simulation (does not require astronomy data):
+
+```sh
+python swcyg_empirical/known_frequency_experiment/run.py
+```
+
+The script regenerates its results, epochs, diagnostics and figures in its own directory.
+
+## Reproducibility and scientific limitations
+
+The previous computational run recorded matching SHA-256 hashes for eight principal outputs on a second execution. The supplied verification script checks these against the archived manifest after regeneration. This is not an independent validation of the method. Different NumPy/SciPy/BLAS versions can produce numerical or byte-level differences. The optional document assembly script writes an earlier layout; the corrected manuscript is supplied separately.
+
+Historical timing uncertainties are partly assumed. HJD-to-BJD conversion is not fully resolved, the gap between historical and TESS observations remains, and independent eclipse-fitting validation and a comprehensive novelty search are necessary. Statistical evidence for a breakpoint does not prove an abrupt physical orbital change.
+
+The original datasets retain their source terms. No new licence is asserted for the manuscript, code or third-party data.
